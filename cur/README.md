@@ -1,0 +1,19 @@
+# Cuprum User Repo
+
+The desktop CUR page reads `cur/index.json`. For the initial smoke test, the index contains only CuprumBridge and the previous GitHub catalogue in `manifest.json` is empty. CuprumBridge uses its existing release ZIP with the two DLLs in the `CuprumBridge/` directory.
+
+1. Keep a [cuprum.toml](cuprum.example.toml) in the package project. Choose a stable namespace and package name using lowercase letters, digits and hyphens. Use a new numeric `major.minor.patch` version for each release. Include a source URL and redistribution license. For a fork, record an upstream CUR ID or HTTPS source URL in `fork_of` and document upstream credit and redistribution terms in the project.
+2. Build the DLL in your own environment or CI. Put the finished DLL and resources under `BepInEx/plugins/` in the ZIP. An embedded root `cuprum.toml` is optional. Place attribution and license files at the root. The first client supports plugin payloads, including Harmony patches.
+3. Host the exact ZIP on a public GitHub Release and generate its index entry with Python 3.11+.
+
+   ```sh
+   python cur/entry.py cuprum.toml inventory-fix.zip \
+     https://github.com/alice/inventory-fix/releases/download/v1.0.0/inventory-fix.zip \
+     2026-12-08T00:00:00Z
+   ```
+
+4. Propose the resulting JSON entry in `cur/index.json` through a pull request. Reviewers check the source, attribution, redistribution rights, metadata, artifact hash and archive contents. Submit metadata in Git and keep ZIPs on the release host. Use only artifacts you may distribute. Entries intended to distribute malware, secrets, private data or unlawfully redistributed content are ineligible. Use a private project contact for security or private-data reports.
+
+A dependency or provided alias is an exact `cur:namespace/package@version`. A conflict identifies a real package by its unversioned CUR ID. A fork may declare an upstream identity as both a provided alias and a conflict. The user selects the fork explicitly. Changing maintainers does not change the package ID.
+
+Published bytes and index metadata are immutable for a package version. To withdraw a release, keep the record and add an RFC 3339 `revoked_at` timestamp under `publication`. Revoked versions disappear from candidate selection. Existing profiles retain their installed versions and remain under the user's control.

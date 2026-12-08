@@ -1,0 +1,12 @@
+[package]
+id = "cur:alice/inventory-fix"
+version = "1.0.0"
+name = "Inventory Fix"
+category = "patch"
+source = "https://github.com/alice/inventory-fix"
+license = "MIT"
+dependencies = []
+
+[package.relations]
+provides = []
+conflicts = []
