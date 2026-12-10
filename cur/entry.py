@@ -10,6 +10,7 @@ import sys
 import tomllib
 from urllib.parse import urlsplit
 import zipfile
+import unicodedata
 
 
 PART = r"[a-z0-9](?:[a-z0-9-]{0,46}[a-z0-9])?"
@@ -81,7 +82,7 @@ def list_field(container, name, validate):
 
 def package_metadata(document):
     required = {"id", "version", "name", "category", "source", "license"}
-    optional = {"dependencies", "relations", "fork_of"}
+    optional = {"dependencies", "relations", "fork_of", "description"}
     package = document.get("package")
     if (
         set(document) != {"package"}
@@ -94,6 +95,11 @@ def package_metadata(document):
         raise ValueError("Invalid CUR identity or version")
     if not text(package["name"]) or not text(package["license"]):
         raise ValueError("Invalid package name or license")
+    description = package.get("description", "")
+    if not isinstance(description, str) or len(description.encode("utf-8")) > 16 * 1024 or any(
+        unicodedata.category(c) == "Cc" and c not in "\n\r\t" for c in description
+    ):
+        raise ValueError("Invalid description (maximum 16 KiB UTF-8)")
     https(package["source"])
     if package["category"] not in ("mod", "patch", "fork"):
         raise ValueError("Invalid package category")

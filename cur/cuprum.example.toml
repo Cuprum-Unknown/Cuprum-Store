@@ -6,6 +6,12 @@ category = "patch"
 source = "https://github.com/alice/inventory-fix"
 license = "MIT"
 dependencies = []
+description = """
+# Inventory Fix
+
+- Fixes inventory behaviour.
+- See the [source](https://github.com/alice/inventory-fix).
+"""
 
 [package.relations]
 provides = []

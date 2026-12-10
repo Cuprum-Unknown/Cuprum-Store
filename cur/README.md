@@ -12,8 +12,14 @@ The desktop CUR page reads `cur/index.json`. For the initial smoke test, the ind
      2026-12-08T00:00:00Z
    ```
 
-4. Propose the resulting JSON entry in `cur/index.json` through a pull request. Reviewers check the source, attribution, redistribution rights, metadata, artifact hash and archive contents. Submit metadata in Git and keep ZIPs on the release host. Use only artifacts you may distribute. Entries intended to distribute malware, secrets, private data or unlawfully redistributed content are ineligible. Use a private project contact for security or private-data reports.
+4. Propose the resulting JSON entry in `cur/index.json` through a pull request. Reviewers check the source, attribution, redistribution rights, metadata, artifact hash and archive contents. Submit metadata in Git and keep ZIPs on the release host. Before submitting, read the [repository policies](POLICIES.md) ([简体中文](POLICIES.zh-CN.md)).
 
 A dependency or provided alias is an exact `cur:namespace/package@version`. A conflict identifies a real package by its unversioned CUR ID. A fork may declare an upstream identity as both a provided alias and a conflict. The user selects the fork explicitly. Changing maintainers does not change the package ID.
 
 Published bytes and index metadata are immutable for a package version. To withdraw a release, keep the record and add an RFC 3339 `revoked_at` timestamp under `publication`. Revoked versions disappear from candidate selection. Existing profiles retain their installed versions and remain under the user's control.
+
+See [Manifest v1](manifest-v1.md), [developer skill](https://github.com/Cuprum-Unknown/Cuprum-Skills)
+and [release preparation workflow](templates/prepare-release.yml).
+Run `python -m unittest discover -s cur` from the repository root.
+
+Install the standalone developer skill with `npx skills add Cuprum-Unknown/Cuprum-Skills --skill cur-developer`.

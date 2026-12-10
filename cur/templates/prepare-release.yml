@@ -1,0 +1,38 @@
+# Copy into the package project's .github/workflows/ and adapt the build step.
+name: Prepare CUR publication
+on:
+  workflow_dispatch:
+    inputs:
+      artifact_url:
+        description: Intended public GitHub Release ZIP URL
+        required: true
+      published_at:
+        description: UTC publication timestamp (verify after upload)
+        required: true
+permissions:
+  contents: read
+jobs:
+  prepare:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - uses: actions/checkout@v4
+        with:
+          repository: Cuprum-Unknown/Cuprum-Store
+          path: cur-store
+      # Replace with your project's build and ZIP staging steps.
+      - run: test -f package.zip
+      - name: Validate and generate entry
+        env:
+          ARTIFACT_URL: ${{ inputs.artifact_url }}
+          PUBLISHED_AT: ${{ inputs.published_at }}
+        run: python cur-store/cur/entry.py cuprum.toml package.zip "$ARTIFACT_URL" "$PUBLISHED_AT" > entry.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: cur-publication
+          path: |
+            package.zip
+            entry.json
