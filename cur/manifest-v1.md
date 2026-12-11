@@ -19,12 +19,20 @@ Images currently load only on click from raw.githubusercontent.com as PNG, at mo
 Descriptions are untrusted display metadata, not installation instructions.
 Omit description for old packages; schema_version remains 1.
 
-Dependencies and provides are exact `cur:namespace/name@version` strings;
-conflicts are unversioned actual CUR IDs. Each array has at most 64 distinct
-entries. A package may not provide or conflict with itself.
-Explicit installation always selects the real identity; only enabled or explicitly
-requested providers can satisfy aliases. A fork has a separate identity and may
-provide and conflict with its upstream. No ranges or automatic fork substitution.
+Dependencies are strings. A dependency name is a CUR ID, `cuprum`, or
+`cuprum-bridge-protocol`. A bare name accepts any version, and `name@version`
+requires that exact version. A comparison range appends one or more clauses such
+as `cur:namespace/name>=1.2.0,<2.0.0`. The operators are `=`, `<`, `<=`, `>`,
+and `>=`; commas mean AND. Versions follow the same numeric rules as `version`
+above. Whitespace, `^`, `~`, `||`, and mixing `@version` with comparisons are
+not supported. Contradictory ranges are valid syntax but satisfy no version.
+
+Provides remain exact `cur:namespace/name@version` strings. Conflicts remain
+unversioned actual CUR IDs. Each array has at most 64 distinct entries. A
+package may not provide or conflict with itself. Explicit installation always
+selects the real identity; only enabled or explicitly requested providers can
+satisfy aliases. A fork has a separate identity and may provide and conflict
+with its upstream; there is no automatic fork substitution.
 
 The index object contains schema_version (1) and releases (array). Each release
 has package (the manifest table) and publication (artifact, sha256, published_at,
@@ -38,11 +46,13 @@ the source manifest, README.md, LICENSE or LICENSE.txt. No config defaults,
 patchers, scripts outside the supported layout, symlinks or traversal.
 ZIP ≤1 GiB, ≤4096 members, ≤2 GiB total expanded, ≤512 MiB per file.
 The legacy two-DLL CuprumBridge layout is reserved for that package.
-No local CUR manifest installation, version ranges, Lua CLI or developer mode.
+No local CUR manifest installation, Lua CLI or developer mode.
 
 Compatibility direction: updated clients read old v1 indexes. Older clients
-with strict unknown-field rejection cannot read entries containing description.
-Do not add descriptions to the public index until the updated client is ready.
+with strict unknown-field rejection cannot read entries containing description,
+and exact-CUR-only clients cannot read the new dependency expressions. Do not
+add descriptions or new dependency expressions to the public index until the
+corresponding client support is ready.
 PR CI validates base immutability and fetches new public ZIPs to verify hash
 and supported layout; reviewers must still assess licensing and code safety.
 

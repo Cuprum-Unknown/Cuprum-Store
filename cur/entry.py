@@ -16,6 +16,7 @@ import unicodedata
 PART = r"[a-z0-9](?:[a-z0-9-]{0,46}[a-z0-9])?"
 ID = rf"cur:{PART}/{PART}"
 VERSION = r"(?:0|[1-9][0-9]{0,9})(?:\.(?:0|[1-9][0-9]{0,9})){2}"
+BUILTIN_DEPENDENCIES = {"cuprum", "cuprum-bridge-protocol"}
 DOCS = {"cuprum.toml", "README.md", "LICENSE", "LICENSE.txt"}
 BYTE_LIMIT = 1024**3
 BRIDGE_ID = "cur:cuprum/cuprumbridge"
@@ -40,6 +41,25 @@ def exact(value):
         return False
     ident, _, number = value.partition("@")
     return matches(ident, ID) and version(number)
+
+
+def comparison_clause(value):
+    match = re.fullmatch(r"(?:<=|>=|[<>=])(.+)", value)
+    return match is not None and version(match[1])
+
+
+def dependency(value):
+    if not isinstance(value, str):
+        return False
+    name, *suffix = re.split(r"(?=[@<>=])", value, maxsplit=1)
+    if not (name in BUILTIN_DEPENDENCIES or matches(name, ID)):
+        return False
+    if not suffix:
+        return True
+    requirement = suffix[0]
+    if requirement.startswith("@"):
+        return version(requirement[1:])
+    return all(comparison_clause(clause) for clause in requirement.split(","))
 
 
 def text(value):
@@ -109,7 +129,7 @@ def package_metadata(document):
             raise ValueError("Invalid fork_of")
         if not matches(upstream, ID):
             https(upstream)
-    list_field(package, "dependencies", exact)
+    list_field(package, "dependencies", dependency)
     relations = package.get("relations", {})
     if not isinstance(relations, dict) or relations.keys() - {"provides", "conflicts"}:
         raise ValueError("Invalid [package.relations] table")

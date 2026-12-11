@@ -14,7 +14,7 @@ The desktop CUR page reads `cur/index.json`. For the initial smoke test, the ind
 
 4. Propose the resulting JSON entry in `cur/index.json` through a pull request. Reviewers check the source, attribution, redistribution rights, metadata, artifact hash and archive contents. Submit metadata in Git and keep ZIPs on the release host. Before submitting, read the [repository policies](POLICIES.md) ([简体中文](POLICIES.zh-CN.md)).
 
-A dependency or provided alias is an exact `cur:namespace/package@version`. A conflict identifies a real package by its unversioned CUR ID. A fork may declare an upstream identity as both a provided alias and a conflict. The user selects the fork explicitly. Changing maintainers does not change the package ID.
+Dependencies support bare names, exact `@version` pins and comparison ranges such as `cur:namespace/package>=1.2.0,<2.0.0`. Dependency names can also be `cuprum` or `cuprum-bridge-protocol`. Provided aliases are still exact `cur:namespace/package@version` strings, and conflicts identify real packages by their unversioned CUR IDs. A fork may declare an upstream identity as both a provided alias and a conflict. The user selects the fork explicitly. Changing maintainers does not change the package ID.
 
 Published bytes and index metadata are immutable for a package version. To withdraw a release, keep the record and add an RFC 3339 `revoked_at` timestamp under `publication`. Revoked versions disappear from candidate selection. Existing profiles retain their installed versions and remain under the user's control.
 

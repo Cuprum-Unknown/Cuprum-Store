@@ -47,3 +47,18 @@ class IndexTests(unittest.TestCase):
             check_index.check_base(base, current)
         with self.assertRaises(ValueError):
             check_index.check_base(base, {})
+
+    def test_dependency_spelling_is_immutable(self):
+        root = Path(__file__).parent
+        index = json.loads((root / "fixtures/generated-index.json").read_text())
+        dependencies = index["releases"][0]["package"]["dependencies"]
+        dependencies[:] = ["cur:test/other@1.2.3"]
+        with tempfile.TemporaryDirectory() as folder:
+            path = Path(folder) / "index.json"
+            path.write_text(json.dumps(index))
+            base = check_index.load(path)
+            dependencies[:] = ["cur:test/other=1.2.3"]
+            path.write_text(json.dumps(index))
+            current = check_index.load(path)
+            with self.assertRaisesRegex(ValueError, "immutable release changed"):
+                check_index.check_base(base, current)
