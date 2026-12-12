@@ -1,0 +1,13 @@
+{
+  "packages": [
+    {
+      "category": "mod",
+      "id": "cur:cuprum/cuprumbridge",
+      "latest_version": "0.1.2",
+      "name": "CuprumBridge",
+      "sha256": "51e863c6a4ff2984bfaada83980f106affa2a322278feb13a01e169cb9a4a62c"
+    }
+  ],
+  "revision": "683ce85498b50b0572b5fa07a5c1feb5fc58423f",
+  "schema_version": 2
+}
