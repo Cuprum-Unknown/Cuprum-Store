@@ -36,6 +36,12 @@ def matches(value, pattern):
     return isinstance(value, str) and re.fullmatch(pattern, value) is not None
 
 
+def record_path(ident, number):
+    if not matches(ident, ID) or not version(number):
+        raise ValueError("Invalid CUR identity or version")
+    return Path("cur/packages") / ident.removeprefix("cur:") / f"{number}.json"
+
+
 def exact(value):
     if not isinstance(value, str):
         return False
@@ -186,6 +192,8 @@ def main():
     parser.add_argument("zip", type=Path)
     parser.add_argument("artifact")
     parser.add_argument("published_at")
+    parser.add_argument("--output-root", type=Path,
+                        help="write the new record below this Store root instead of stdout")
     args = parser.parse_args()
     try:
         with args.manifest.open("rb") as manifest:
@@ -202,14 +210,22 @@ def main():
         inspect_zip(args.zip, package)
         with args.zip.open("rb") as artifact:
             sha256 = hashlib.file_digest(artifact, "sha256").hexdigest()
-        print(json.dumps({
+        data = json.dumps({
             "package": package,
             "publication": {
                 "artifact": args.artifact,
                 "sha256": sha256,
                 "published_at": args.published_at,
             },
-        }, ensure_ascii=False, indent=2))
+        }, ensure_ascii=False, indent=2) + "\n"
+        if args.output_root is None:
+            sys.stdout.write(data)
+        else:
+            output = args.output_root / record_path(package["id"], package["version"])
+            output.parent.mkdir(parents=True, exist_ok=True)
+            with output.open("x", encoding="utf-8", newline="\n") as target:
+                target.write(data)
+            print(output)
     except (OSError, ValueError, zipfile.BadZipFile) as error:
         sys.exit(f"CUR entry: {error}")
 

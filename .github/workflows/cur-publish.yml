@@ -1,0 +1,59 @@
+name: Publish CUR v2 snapshot
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: cur-v2-publication
+  cancel-in-progress: false
+jobs:
+  publish:
+    if: github.ref == 'refs/heads/main'
+    permissions:
+      contents: write
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Build and publish immutable snapshot
+        shell: bash
+        run: |
+          git fetch --prune origin '+refs/heads/*:refs/remotes/origin/*'
+          source_revision=$(git rev-parse HEAD)
+          test "$source_revision" = "$(git rev-parse refs/remotes/origin/main)"
+          branch=refs/remotes/origin/cur-v2
+          publish="$RUNNER_TEMP/cur-v2-publish"
+          if git show-ref --verify --quiet "$branch"; then
+            previous=$(git log -1 --format='%(trailers:key=CUR-Source,valueonly)' "$branch")
+            if [[ ! "$previous" =~ ^[0-9a-f]{40}$ ]]; then
+              echo "Missing or invalid CUR-Source trailer on cur-v2" >&2
+              exit 1
+            fi
+            git merge-base --is-ancestor "$previous" "$source_revision"
+            if [[ "$previous" == "$source_revision" ]]; then
+              echo "This source revision is already published"
+              exit 0
+            fi
+            python cur/snapshot.py check --committed --base "$previous"
+            git worktree add --detach "$publish" "$branch"
+          else
+            python cur/snapshot.py check --committed
+            git worktree add --detach "$publish" "$source_revision"
+            git -C "$publish" switch --orphan cur-v2-bootstrap
+          fi
+          git -C "$publish" config user.name "github-actions[bot]"
+          git -C "$publish" config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git -C "$publish" config core.autocrlf false
+          python cur/snapshot.py packages "$publish"
+          git -C "$publish" add -- cur/v2/packages
+          git -C "$publish" commit --allow-empty -m "Build CUR v2 package indexes"
+          revision=$(git -C "$publish" rev-parse HEAD)
+          python cur/snapshot.py catalog "$publish" "$revision"
+          git -C "$publish" add -- cur/v2/catalog.json
+          git -C "$publish" commit -m "Publish CUR v2 catalog" -m "CUR-Source: $source_revision"
+          git -C "$publish" push origin HEAD:refs/heads/cur-v2

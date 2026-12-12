@@ -20,25 +20,29 @@ def load(path):
         raise ValueError("invalid index")
     result = {}
     for release in doc["releases"]:
-        if set(release) != {"package", "publication"}:
-            raise ValueError("invalid release")
-        package = entry.package_metadata({"package": release["package"]})
-        pub = release["publication"]
-        if not {"artifact", "sha256", "published_at"} <= pub.keys() <= {"artifact", "sha256", "published_at", "revoked_at"}:
-            raise ValueError("invalid publication")
-        url = entry.https(pub["artifact"])
-        if url.hostname != "github.com" or not re.fullmatch(r"/[a-zA-Z0-9_.-]+/[a-zA-Z0-9_.-]+/releases/download/[^/]+/[^/]+\.[zZ][iI][pP]", url.path):
-            raise ValueError("invalid artifact")
-        if not entry.matches(pub["sha256"], r"[0-9a-f]{64}"):
-            raise ValueError("invalid hash")
-        published = timestamp(pub["published_at"])
-        if "revoked_at" in pub and timestamp(pub["revoked_at"]) < published:
-            raise ValueError("invalid revocation")
-        key = package["id"], package["version"]
+        key = validate_release(release)
         if key in result:
             raise ValueError(f"duplicate release {key}")
         result[key] = release
     return result
+
+
+def validate_release(release):
+    if not isinstance(release, dict) or set(release) != {"package", "publication"}:
+        raise ValueError("invalid release")
+    package = entry.package_metadata({"package": release["package"]})
+    pub = release["publication"]
+    if not isinstance(pub, dict) or not {"artifact", "sha256", "published_at"} <= pub.keys() <= {"artifact", "sha256", "published_at", "revoked_at"}:
+        raise ValueError("invalid publication")
+    url = entry.https(pub["artifact"])
+    if url.hostname != "github.com" or not re.fullmatch(r"/[a-zA-Z0-9_.-]+/[a-zA-Z0-9_.-]+/releases/download/[^/]+/[^/]+\.[zZ][iI][pP]", url.path):
+        raise ValueError("invalid artifact")
+    if not entry.matches(pub["sha256"], r"[0-9a-f]{64}"):
+        raise ValueError("invalid hash")
+    published = timestamp(pub["published_at"])
+    if "revoked_at" in pub and timestamp(pub["revoked_at"]) < published:
+        raise ValueError("invalid revocation")
+    return package["id"], package["version"]
 
 
 def timestamp(value):
@@ -68,10 +72,10 @@ class ReleaseRedirect(urllib.request.HTTPRedirectHandler):
         return super().redirect_request(req, fp, code, msg, headers, newurl)
 
 
-def check_artifacts(base, current):
+def check_artifacts(base, current, *, include_new_revoked=False):
     opener = urllib.request.build_opener(ReleaseRedirect())
     for key, release in current.items():
-        if key in base or "revoked_at" in release["publication"]:
+        if key in base or (not include_new_revoked and "revoked_at" in release["publication"]):
             continue
         publication = release["publication"]
         with tempfile.TemporaryDirectory() as folder:

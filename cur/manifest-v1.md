@@ -39,7 +39,7 @@ has package (the manifest table) and publication (artifact, sha256, published_at
 optional revoked_at). Artifact is an HTTPS public GitHub Release ZIP URL.
 SHA-256 is 64 lowercase hexadecimal digits. Timestamps are RFC 3339; entry.py
 accepts UTC timestamps with second precision. Revocation cannot predate publication.
-The pair (id, version) is unique, immutable; only adding revoked_at is allowed.
+The pair (id, version) is unique and immutable. The v1 index is now frozen. New releases and withdrawals use [v2 source records](snapshot-v2.md); this does not change the project manifest.
 
 ZIP: BepInEx/plugins/ with at least one DLL, optional root cuprum.toml matching
 the source manifest, README.md, LICENSE or LICENSE.txt. No config defaults,
@@ -51,8 +51,7 @@ No local CUR manifest installation, Lua CLI or developer mode.
 Compatibility direction: updated clients read old v1 indexes. Older clients
 with strict unknown-field rejection cannot read entries containing description,
 and exact-CUR-only clients cannot read the new dependency expressions. Do not
-add descriptions or new dependency expressions to the public index until the
-corresponding client support is ready.
+use `cur/index.json` to register new versions.
 PR CI validates base immutability and fetches new public ZIPs to verify hash
 and supported layout; reviewers must still assess licensing and code safety.
 

@@ -29,10 +29,12 @@ jobs:
         env:
           ARTIFACT_URL: ${{ inputs.artifact_url }}
           PUBLISHED_AT: ${{ inputs.published_at }}
-        run: python cur-store/cur/entry.py cuprum.toml package.zip "$ARTIFACT_URL" "$PUBLISHED_AT" > entry.json
+        run: |
+          # The output tree preserves the exact path to add to the Store PR.
+          python cur-store/cur/entry.py cuprum.toml package.zip "$ARTIFACT_URL" "$PUBLISHED_AT" --output-root submission
       - uses: actions/upload-artifact@v4
         with:
           name: cur-publication
           path: |
             package.zip
-            entry.json
+            submission/

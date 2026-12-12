@@ -26,7 +26,7 @@ Contributors must have permission to distribute submitted content and comply wit
 
 ## 5. Immutable releases
 
-Do not replace the ZIP or rewrite index metadata for an existing package ID and version. Publish a new version for fixes, updates and metadata corrections. Withdrawal is the only permitted modification to an existing record.
+Do not replace the ZIP or rewrite index metadata for an existing package ID and version. Publish a new version for fixes, updates and metadata corrections. Withdrawal adds a separate marker; it does not modify an existing record.
 
 ### Release an update
 
@@ -34,7 +34,7 @@ Say Inventory Fix 1.0.0 is already registered and you discover a bug. Publish 1.
 
 ### Withdraw a broken version
 
-If 1.0.0 has a serious problem, add `revoked_at` to its `publication` object (an RFC 3339 timestamp such as 2026-12-09T00:00:00Z, no earlier than publication) and submit a PR. Never delete the record.
+If 1.0.0 has a serious problem, add a sibling `1.0.0.revoked.json` containing only `{ "revoked_at": "2026-12-09T00:00:00Z" }` (an RFC 3339 timestamp no earlier than publication) and submit a PR. Never delete the record.
 
 Withdrawal removes the version from new installation candidates; it doesn't forcibly uninstall an existing plugin. Players retain control of their profiles.
 

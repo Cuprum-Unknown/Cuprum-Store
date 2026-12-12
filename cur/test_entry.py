@@ -41,6 +41,16 @@ class EntryTests(unittest.TestCase):
                              hashlib.sha256(artifact.read_bytes()).hexdigest())
             self.assertNotIn("artifact", record["package"])
 
+            output = Path(directory) / "submission"
+            command = result.args + ["--output-root", str(output)]
+            direct = subprocess.run(command, check=True, capture_output=True, text=True)
+            path = output / "cur/packages/alice/inventory-fix/1.0.0.json"
+            self.assertEqual(direct.stdout.strip(), str(path))
+            self.assertEqual(path.read_bytes(), result.stdout.encode("utf-8"))
+            repeated = subprocess.run(command, capture_output=True, text=True)
+            self.assertNotEqual(repeated.returncode, 0)
+            self.assertEqual(path.read_bytes(), result.stdout.encode("utf-8"))
+
     def test_refuses_config_targets_and_manifest_mismatch(self):
         with tempfile.TemporaryDirectory() as directory:
             for member in ("BepInEx/config/Example.cfg", "../escape.dll", "cuprum.toml"):

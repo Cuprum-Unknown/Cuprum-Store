@@ -21,6 +21,13 @@ jobs:
         env:
           BASE: ${{ github.event.pull_request.base.sha }}
         run: |
-          git show "$BASE:cur/index.json" > /tmp/base-index.json
-          python cur/check_index.py cur/index.json --base /tmp/base-index.json --verify-new-artifacts
-      - run: python cur/check_index.py cur/index.json
+          python cur/snapshot.py check --committed --base "$BASE" --verify-new-artifacts
+      - if: github.event_name == 'push'
+        env:
+          BASE: ${{ github.event.before }}
+        run: |
+          if [[ "$BASE" == '0000000000000000000000000000000000000000' ]]; then
+            python cur/snapshot.py check --committed
+          else
+            python cur/snapshot.py check --committed --base "$BASE"
+          fi

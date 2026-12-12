@@ -1,0 +1,19 @@
+{
+  "package": {
+    "category": "mod",
+    "dependencies": [
+      "cuprum>=0.1.0,<0.2.0",
+      "cuprum-bridge-protocol>=1.0.0,<2.0.0"
+    ],
+    "id": "cur:cuprum/cuprumbridge",
+    "license": "AGPL-3.0-or-later",
+    "name": "CuprumBridge",
+    "source": "https://github.com/Cuprum-Unknown/CuprumBridge",
+    "version": "0.1.2"
+  },
+  "publication": {
+    "artifact": "https://github.com/Cuprum-Unknown/CuprumBridge/releases/download/v0.1.2/CuprumBridge.zip",
+    "published_at": "2026-12-11T16:06:43Z",
+    "sha256": "8aff667951fc4a6771ed2ee364b7975ab646bb67eae1787a3f8a2814cc771f60"
+  }
+}
