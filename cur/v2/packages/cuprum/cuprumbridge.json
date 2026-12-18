@@ -5,6 +5,25 @@
       "package": {
         "category": "mod",
         "dependencies": [
+          "cuprum>=0.1.0",
+          "cuprum-bridge-protocol>=1.0.0,<2.0.0"
+        ],
+        "id": "cur:cuprum/cuprumbridge",
+        "license": "AGPL-3.0-or-later",
+        "name": "CuprumBridge",
+        "source": "https://github.com/Cuprum-Unknown/CuprumBridge",
+        "version": "0.1.3"
+      },
+      "publication": {
+        "artifact": "https://github.com/Cuprum-Unknown/CuprumBridge/releases/download/v0.1.3/CuprumBridge.zip",
+        "published_at": "2026-12-18T04:35:12Z",
+        "sha256": "884acae14fc7d8f9d345368d94d03a28ede0ed672eaf01f3047f917d5d7ee85b"
+      }
+    },
+    {
+      "package": {
+        "category": "mod",
+        "dependencies": [
           "cuprum>=0.1.0,<0.2.0",
           "cuprum-bridge-protocol>=1.0.0,<2.0.0"
         ],
