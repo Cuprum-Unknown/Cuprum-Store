@@ -3,11 +3,11 @@
     {
       "category": "mod",
       "id": "cur:cuprum/cuprumbridge",
-      "latest_version": "0.1.2",
+      "latest_version": "0.1.3",
       "name": "CuprumBridge",
-      "sha256": "51e863c6a4ff2984bfaada83980f106affa2a322278feb13a01e169cb9a4a62c"
+      "sha256": "9a20a826d455b6f2ae4ab6430ea6c0f7db1b104784110f57090e1ea79b67176c"
     }
   ],
-  "revision": "683ce85498b50b0572b5fa07a5c1feb5fc58423f",
+  "revision": "c43794885333c3efc2c5ad1afda883779e411866",
   "schema_version": 2
 }
