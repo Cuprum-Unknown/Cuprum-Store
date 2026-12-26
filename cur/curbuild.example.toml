@@ -1,0 +1,75 @@
+schema_version = 3
+
+[package]
+id = "cur:local/alice/bag-search"
+version = "1.4.0"
+revision = 1
+kind = "mod"
+name = "Bag Search"
+upstream = "https://github.com/alice/bag-search"
+license = "MIT"
+summary = "Filter inventory items by name with customizable keybinds."
+description = """
+Type an item name at the top of your inventory to filter matching items.
+
+- Press Ctrl+F to focus the search bar.
+- Edit `BepInEx/config/alice.bagsearch.cfg` to customize keybinds; upgrades preserve your changes.
+"""
+tags = ["ui", "qol"]
+
+[relations]
+depends = [
+  "bepinex>=5.4.21,<6.0.0",
+  "thunderstore:BepInEx-BepInExPack>=5.4.21",
+]
+conflicts = ["cur:bob/legacy-bag-filter<2.0.0"]
+
+[[relations.optdepends]]
+requirement = "cur:alice/pinyin-helper>=1.0.0,<2.0.0"
+reason = "Adds Chinese pinyin search support."
+
+[[sources]]
+id = "release"
+kind = "archive"
+format = "zip"
+sha256 = "0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef"
+
+[sources.origin]
+type = "https"
+url = "https://github.com/alice/bag-search/releases/download/v1.4.0/bag-search-1.4.0.zip"
+
+[[sources]]
+id = "default_cfg"
+kind = "file"
+filename = "alice.bagsearch.cfg"
+sha256 = "fedcba9876543210fedcba9876543210fedcba9876543210fedcba9876543210"
+
+[sources.origin]
+type = "https"
+url = "https://raw.githubusercontent.com/alice/bag-search/v1.4.0/config/alice.bagsearch.cfg"
+
+# Example manual source (e.g. for an upstream mod distributed on Nexus Mods):
+# [[sources]]
+# id = "nexus_pack"
+# kind = "archive"
+# format = "zip"
+# sha256 = "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+#
+# [sources.origin]
+# type = "manual"
+# page_url = "https://www.nexusmods.com/scavprototype/mods/1234"
+# filename_hint = "bag-search-assets-1.4.0.zip"
+# note = "Download Main File v1.4.0 from the Nexus Files tab, then select it here."
+
+[[install]]
+from = "release"
+strip_prefix = "BagSearch-v1.4.0"
+include = ["BagSearch.dll", "Assets/**"]
+exclude = ["**/*.pdb"]
+target = "plugins"
+directory = "BagSearch"
+
+[[install]]
+from = "default_cfg"
+target = "config"
+policy = "preserve"

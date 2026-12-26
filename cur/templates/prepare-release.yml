@@ -1,14 +1,12 @@
-# Copy into the package project's .github/workflows/ and adapt the build step.
-name: Prepare CUR publication
+# Copy into your mod project's .github/workflows/ and adapt the build step.
+name: Prepare CUR v3 recipe
 on:
   workflow_dispatch:
     inputs:
-      artifact_url:
-        description: Intended public GitHub Release ZIP URL
+      recipe_path:
+        description: Path to your CUR v3 .toml recipe file
         required: true
-      published_at:
-        description: UTC publication timestamp (verify after upload)
-        required: true
+        default: curbuild.toml
 permissions:
   contents: read
 jobs:
@@ -23,18 +21,8 @@ jobs:
         with:
           repository: Cuprum-Unknown/Cuprum-Store
           path: cur-store
-      # Replace with your project's build and ZIP staging steps.
-      - run: test -f package.zip
-      - name: Validate and generate entry
+      - name: Validate CUR v3 recipe
         env:
-          ARTIFACT_URL: ${{ inputs.artifact_url }}
-          PUBLISHED_AT: ${{ inputs.published_at }}
+          RECIPE_PATH: ${{ inputs.recipe_path }}
         run: |
-          # The output tree preserves the exact path to add to the Store PR.
-          python cur-store/cur/entry.py cuprum.toml package.zip "$ARTIFACT_URL" "$PUBLISHED_AT" --output-root submission
-      - uses: actions/upload-artifact@v4
-        with:
-          name: cur-publication
-          path: |
-            package.zip
-            submission/
+          python cur-store/cur/recipe.py check "$RECIPE_PATH"

@@ -1,0 +1,38 @@
+schema_version = 3
+
+[package]
+id = "cur:cuprum/cuprumbridge"
+version = "0.1.2"
+revision = 1
+kind = "mod"
+name = "CuprumBridge"
+upstream = "https://github.com/Cuprum-Unknown/CuprumBridge"
+license = "AGPL-3.0-or-later"
+summary = "In-game multiplayer bridge companion plugin for Cuprum."
+tags = ["multiplayer", "official"]
+
+[relations]
+depends = [
+  "cuprum>=0.1.0,<0.2.0",
+  "cuprum-bridge-protocol>=1.0.0,<2.0.0",
+]
+
+[[sources]]
+id = "release"
+kind = "archive"
+format = "zip"
+sha256 = "8aff667951fc4a6771ed2ee364b7975ab646bb67eae1787a3f8a2814cc771f60"
+
+[sources.origin]
+type = "https"
+url = "https://github.com/Cuprum-Unknown/CuprumBridge/releases/download/v0.1.2/CuprumBridge.zip"
+
+[[install]]
+from = "release"
+strip_prefix = "CuprumBridge"
+include = ["CuprumBridge.Plugin.dll", "CuprumBridge.Core.dll"]
+target = "plugins"
+directory = "CuprumBridge"
+
+[publication]
+published_at = "2026-12-11T16:06:43Z"

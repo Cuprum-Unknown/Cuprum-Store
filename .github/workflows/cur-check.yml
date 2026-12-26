@@ -21,13 +21,13 @@ jobs:
         env:
           BASE: ${{ github.event.pull_request.base.sha }}
         run: |
-          python cur/snapshot.py check --committed --base "$BASE" --verify-new-artifacts
+          python cur/snapshot.py check --base "$BASE"
       - if: github.event_name == 'push'
         env:
           BASE: ${{ github.event.before }}
         run: |
           if [[ "$BASE" == '0000000000000000000000000000000000000000' ]]; then
-            python cur/snapshot.py check --committed
+            python cur/snapshot.py check
           else
-            python cur/snapshot.py check --committed --base "$BASE"
+            python cur/snapshot.py check --base "$BASE"
           fi

@@ -1,25 +1,41 @@
-# Cuprum User Repo
+# Cuprum User Repo (CUR v3)
 
-The desktop CUR page reads the [generated v2 snapshot](snapshot-v2.md). The legacy `cur/index.json` is frozen for v1 clients. Its two CuprumBridge releases have been migrated without changing their metadata or ZIPs. The previous GitHub catalogue in `manifest.json` is empty.
+Cuprum uses a single unified **CUR v3 declarative recipe** pipeline for official packages, local recipes (`cur:local/`), and read-only third-party CUR repositories (`cur:<repo>/`).
 
-1. Keep a [cuprum.toml](cuprum.example.toml) in the package project. Choose a stable namespace and package name using lowercase letters, digits and hyphens. Use a new numeric `major.minor.patch` version for each release. Include a source URL and redistribution license. For a fork, record an upstream CUR ID or HTTPS source URL in `fork_of` and document upstream credit and redistribution terms in the project.
-2. Build the DLL in your own environment or CI. Put the finished DLL and resources under `BepInEx/plugins/` in the ZIP. An embedded root `cuprum.toml` is optional. Place attribution and license files at the root. The first client supports plugin payloads, including Harmony patches.
-3. Host the exact ZIP on a public GitHub Release and generate its index entry with Python 3.11+.
+> **Security invariant:** CUR never compiles binaries and never executes recipe scripts. Every recipe declares verified sources (with SHA-256) and deterministic file-level `[[install]]` rules.
+
+## Official Repository Layout
+
+- Source recipes live under `cur/packages/<namespace>/<name>/<version>[-<revision>].toml` (or `.json`).
+- Revocations add a sibling `<version>[-<revision>].revoked.json` containing only `{ "revoked_at": "2026-12-26T00:00:00Z" }`.
+- The **Publish CUR v3 snapshot** workflow builds the immutable `cur-v3` branch serving `cur/v3/catalog.json` and `cur/v3/packages/<namespace>/<name>.json`.
+- Legacy `cur/index.json` (v1) is frozen and unused by CUR v3 clients.
+
+## Submitting an Official Package
+
+1. Author a CUR v3 `.toml` recipe following [recipe-v3.md](recipe-v3.md) and [curbuild.example.toml](curbuild.example.toml):
+   - Choose a stable `package.id` (`cur:<namespace>/<name>`), `version` (`major.minor.patch`), `revision` (`pkgrel >= 1`), `kind` (`mod`, `patch`, `fork`, `assets`, `localization`, `metapack`), `upstream`, and `license`.
+   - Point `[[sources]]` at authorized public HTTPS release URLs (or `manual` sources for browser-gated hosts like Nexus Mods) with exact lowercase 64-char `sha256` digests.
+   - Declare `[[install]]` rules for `plugins`, `patchers`, `config` (`policy = "preserve"`), `sprites`, or `lang` (omit `sources` and `install` for `metapack`).
+   - Include `[publication]` with UTC `published_at`.
+2. Validate your recipe and the repository tree with Python 3.11+ (stdlib only):
 
    ```sh
-   python cur/entry.py cuprum.toml inventory-fix.zip \
-     https://github.com/alice/inventory-fix/releases/download/v1.0.0/inventory-fix.zip \
-     2026-12-08T00:00:00Z --output-root submission
+   python cur/recipe.py check cur/packages/<ns>/<name>/<version>.toml
+   python cur/snapshot.py check
+   python -m unittest discover -s cur
    ```
 
-4. Add the resulting JSON as `cur/packages/<namespace>/<name>/<version>.json` (copy the example output from `submission/cur/packages/alice/inventory-fix/1.0.0.json`) through a pull request. Do not edit `cur/index.json` or generated files. Reviewers check the source, attribution, redistribution rights, metadata, artifact hash and archive contents. Submit metadata in Git and keep ZIPs on the release host. Before submitting, read the [repository policies](POLICIES.md) ([简体中文](POLICIES.zh-CN.md)).
+3. Open a pull request adding only the new recipe file (or revocation marker). Never edit or delete previously published records. Before submitting, read the [repository policies](POLICIES.md) ([简体中文](POLICIES.zh-CN.md)).
 
-Dependencies support bare names, exact `@version` pins and comparison ranges such as `cur:namespace/package>=1.2.0,<2.0.0`. Dependency names can also be `cuprum` or `cuprum-bridge-protocol`. Provided aliases are still exact `cur:namespace/package@version` strings, and conflicts identify real packages by their unversioned CUR IDs. A fork may declare an upstream identity as both a provided alias and a conflict. The user selects the fork explicitly. Changing maintainers does not change the package ID.
+## Local Recipes & Third-Party Repositories
 
-Published bytes and source records are immutable for a package version. To withdraw a release, add a sibling `<version>.revoked.json` containing only `{ "revoked_at": "2026-12-09T00:00:00Z" }`; never edit the original record. Revoked versions disappear from candidate selection. Existing profiles retain their installed versions and remain under the user's control.
+- **Test locally:** set `package.id = "cur:local/<namespace>/<name>"`, omit `[publication]`, validate with `python cur/recipe.py check my-mod.toml --local`, and load it in Cuprum (**Browse Mods → CUR → Load Local Recipe**).
+- **Host a third-party CUR v3 repo:** isolate all IDs under `cur:<repo>/<namespace>/<name>` (`<repo>` cannot be `official` or `local`) and build static `catalog.json` + `packages/<ns>/<name>.json` with:
 
-See the [manifest reference](manifest-v1.md), [developer skill](https://github.com/Cuprum-Unknown/Cuprum-Skills)
-and [release preparation workflow](templates/prepare-release.yml).
-Run `python -m unittest discover -s cur` from the repository root.
+  ```sh
+  python cur/snapshot.py check --source recipes --repo friends
+  python cur/snapshot.py build recipes dist --repo friends --revision "<40-hex-sha>"
+  ```
 
-Install the standalone developer skill with `npx skills add Cuprum-Unknown/Cuprum-Skills --skill cur-developer`.
+See the full [CUR v3 specification](recipe-v3.md), [example recipe](curbuild.example.toml), [release workflow template](templates/prepare-release.yml), and [developer skill](https://github.com/Cuprum-Unknown/Cuprum-Skills).
