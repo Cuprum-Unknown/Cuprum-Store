@@ -1,0 +1,18 @@
+{
+  "packages": [
+    {
+      "id": "cur:cuprum/cuprumbridge",
+      "kind": "mod",
+      "latest_version": "0.1.3",
+      "name": "CuprumBridge",
+      "sha256": "1fbc2c9453599c995d504a5cb40afd212cf0cc66aa8fc3a0183b617a20d9554c",
+      "summary": "In-game multiplayer bridge companion plugin for Cuprum.",
+      "tags": [
+        "multiplayer",
+        "official"
+      ]
+    }
+  ],
+  "revision": "8f68f33feef6a87bcddd5787aec4fd07668dacb8",
+  "schema_version": 3
+}
