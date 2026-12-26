@@ -265,13 +265,14 @@ def main(argv: list[str] | None = None) -> int:
     repo_root = Path.cwd()
 
     if args.command == "check":
+        source_path = args.source if args.source.is_absolute() else (repo_root / args.source)
         blob_base = repo_root if args.base else None
-        records = read_recipe_tree(args.source, repo_id=args.repo, blob_base=blob_base)
+        records = read_recipe_tree(source_path, repo_id=args.repo, blob_base=blob_base)
         prefix = OFFICIAL_OUT if args.repo is None else Path()
         shards = list(package_shards(records, repo_id=args.repo, prefix=prefix))
         catalog_bytes(shards, "0" * 40)
         if args.base:
-            compare_base(repo_root, args.base, records, args.source)
+            compare_base(repo_root, args.base, records, source_path.relative_to(repo_root))
         print(f"OK {len(shards)} package(s), {len(records.recipes)} recipe(s), {len(records.markers)} marker(s)")
     elif args.command == "packages":
         prefix = OFFICIAL_OUT if args.repo is None else Path()
