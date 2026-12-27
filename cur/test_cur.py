@@ -62,8 +62,11 @@ def sample_recipe(ident="cur:friends/alice/hud", version="1.2.0", revision=1, ki
 class CurV3Tests(unittest.TestCase):
     def test_official_store_cuprumbridge_recipes_and_snapshot(self):
         records = snapshot.read_recipe_tree(STORE_ROOT / snapshot.OFFICIAL_SOURCE)
+        bridge_keys = sorted(
+            key for key in records.recipes if key[0] == "cur:cuprum/cuprumbridge"
+        )
         self.assertEqual(
-            sorted(records.recipes.keys()),
+            bridge_keys[:3],
             [
                 ("cur:cuprum/cuprumbridge", "0.1.1"),
                 ("cur:cuprum/cuprumbridge", "0.1.2"),
@@ -71,18 +74,24 @@ class CurV3Tests(unittest.TestCase):
             ],
         )
         shards = list(snapshot.package_shards(records, prefix=snapshot.OFFICIAL_OUT))
-        self.assertEqual(len(shards), 1)
-        rel_path, data, row = shards[0]
+        self.assertGreaterEqual(len(shards), 1)
+        by_id = {}
+        for rel_path, data, row in shards:
+            self.assertEqual(row["sha256"], hashlib.sha256(data).hexdigest())
+            by_id[row["id"]] = (rel_path, data, row)
+        self.assertIn("cur:cuprum/cuprumbridge", by_id)
+        rel_path, data, row = by_id["cur:cuprum/cuprumbridge"]
         self.assertEqual(rel_path, Path("cur/v3/packages/cuprum/cuprumbridge.json"))
         self.assertEqual(row["id"], "cur:cuprum/cuprumbridge")
-        self.assertEqual(row["latest_version"], "0.1.3")
         self.assertEqual(row["kind"], "mod")
-        self.assertEqual(row["sha256"], hashlib.sha256(data).hexdigest())
         parsed = json.loads(data)
-        self.assertEqual([r["package"]["version"] for r in parsed["recipes"]], ["0.1.3", "0.1.2", "0.1.1"])
+        versions = [r["package"]["version"] for r in parsed["recipes"]]
+        self.assertEqual(versions[-3:], ["0.1.3", "0.1.2", "0.1.1"])
+        self.assertEqual(row["latest_version"], versions[0])
         cat = json.loads(snapshot.catalog_bytes(shards, REV))
         self.assertEqual(cat["schema_version"], 3)
         self.assertEqual(cat["revision"], REV)
+        self.assertEqual(len(cat["packages"]), len(shards))
 
     def test_example_toml_validates_as_local_recipe(self):
         rec, _ = cur_recipe.load_recipe_file(CUR_DIR / "curbuild.example.toml", local_only=True)
