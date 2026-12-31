@@ -15,10 +15,10 @@
     {
       "id": "cur:zxq2001/grayplanets-delight",
       "kind": "mod",
-      "latest_version": "2.2.0",
+      "latest_version": "2.3.0",
       "name": "灰星乐事 · Grayplanet's Delight",
-      "sha256": "2cf708b3be31d2e31d37e976d69ac023bb4cb7a1f576279c267f52e57ed5df63",
-      "summary": "为《未知伤亡》加入 13 种烹饪小游戏、食物与饮品品质词条继承、烹饪锅具、肢体状态与烹饪事故系统。",
+      "sha256": "1b6c226ba683f15cc7a12c217522aef42274c2543090107fd942c36d22c5e2d4",
+      "summary": "为《未知伤亡》加入 17 种烹饪小游戏（含甜筒与冰沙）、食物与饮品品质词条继承、冰激淋机与锅具、进食动作及烹饪事故系统。",
       "tags": [
         "cooking",
         "gameplay",
@@ -26,6 +26,6 @@
       ]
     }
   ],
-  "revision": "22a0acb4d124adaaa285e4550f7186216ab81361",
+  "revision": "974c3ecff78a8c0462efd79a013c58e387c0cde8",
   "schema_version": 3
 }
