@@ -1,0 +1,45 @@
+schema_version = 3
+
+[package]
+id = "cur:zxq2001/grayplanets-delight"
+version = "2.3.0"
+revision = 1
+kind = "mod"
+name = "灰星乐事 · Grayplanet's Delight"
+upstream = "https://github.com/zxq2001/GrayplanetsDelight"
+license = "LicenseRef-MITNC-1.1"
+summary = "为《未知伤亡》加入 17 种烹饪小游戏（含甜筒与冰沙）、食物与饮品品质词条继承、冰激淋机与锅具、进食动作及烹饪事故系统。"
+description = """
+把食物制作变成可以亲手操作的小游戏：切菜、煎饼、揉面、搅拌、熬煮、烤串，或制作甜筒与冰沙。角色智力、配方难度与操作成绩共同影响成品的品质与词条。
+
+- **17 种烹饪小游戏**：覆盖汤、果汁、煎饼、肉饼、面包、烤肉、谷物碗、用烹饪锅煮水熬脂肪，以及冰激淋机、甜筒和碗装冰沙等配方。
+- **品质与词条继承**：同名同级食材词条配对时有 1/3 概率升一级（v2.3.0 由 v2.2.0 的必定升阶调整），支持最高品质「灰星珍馐」与混合饮品分成分评级。
+- **进食与饮用动作**：本地及联机队友均可看到吃喝时的抬手动作（可在配置中关闭）。
+- **肢体状态与烹饪事故**：残肢会影响操作手感与布局；烫伤、割伤、翻锅、面团撕裂等事故与伤害均可单独配置。
+- **兼容性与配置**：推荐搭配 Together 5.5.11（房主与客户端需同版本）与 QoL Unknown 1.1.9；配置文件位于 `BepInEx/config/zxq.cu.grayplanetsdelight.cfg` 与 `BepInEx/config/GrayplanetsDelight/`。
+"""
+tags = ["cooking", "gameplay", "minigame"]
+
+[relations]
+depends = [
+  "bepinex>=5.0.0,<6.0.0",
+  "thunderstore:Jimmyking-CUCoreLib>=1.2.0",
+]
+
+[[sources]]
+id = "release"
+kind = "file"
+filename = "GrayplanetsDelight.dll"
+sha256 = "906a99d715881b2b249eacdbea7498a77b022991c3169fb96876d77b012729f7"
+size_bytes = 1174528
+
+[sources.origin]
+type = "https"
+url = "https://github.com/zxq2001/GrayplanetsDelight/releases/download/v2.3.0/GrayplanetsDelight.dll"
+
+[[install]]
+from = "release"
+target = "plugins"
+
+[publication]
+published_at = "2026-12-31T17:33:38Z"
