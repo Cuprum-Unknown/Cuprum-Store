@@ -1,0 +1,45 @@
+schema_version = 3
+
+[package]
+id = "cur:cncumc/bark"
+version = "2.4.3"
+revision = 1
+kind = "mod"
+name = "Bark"
+upstream = "https://github.com/CNCUMC/Bark"
+license = "LGPL-3.0-only"
+summary = "基于 CUCoreLib 的《未知伤亡》模组前置库，提供增强本地化、设置界面与游戏实用工具，并内置 Puerts 脚本运行时。"
+description = """
+Bark 是《未知伤亡》的 BepInEx 插件前置库，在 CUCoreLib（CCL）之上扩展了更完善的本地化、设置与游戏实用工具，供其他模组作为依赖使用。
+
+- **前置库**：模组开发者可在插件中声明 `[BepInDependency("org.cucnmc.bark")]` 使用其事件系统、音频管理与指令加载等功能。
+- **脚本支持**：随包附带 Puerts 运行时（V8 / Lua），用于脚本类模组。
+- **可选联动**：兼容 WMITF（What Mod Is This From），安装后脚本模组的物品、地块与配方会在检视界面中显示所属模组。
+- **版本提示**：此版本面向游戏 v1.2.0。
+"""
+tags = ["library", "utility"]
+
+[relations]
+depends = [
+  "bepinex>=5.0.0,<6.0.0",
+  "thunderstore:Jimmyking-CUCoreLib>=1.0.6",
+]
+
+[[sources]]
+id = "release"
+kind = "archive"
+format = "zip"
+sha256 = "c809c88c8549f1cc3c7a045136895c5485b0097f0806c0b96ae713dfde5cd8c0"
+size_bytes = 7690486
+
+[sources.origin]
+type = "https"
+url = "https://github.com/CNCUMC/Bark/releases/download/v2.4.3/Bark-v2.4.3.zip"
+
+[[install]]
+from = "release"
+target = "plugins"
+directory = "Bark"
+
+[publication]
+published_at = "2026-11-15T14:57:22Z"
