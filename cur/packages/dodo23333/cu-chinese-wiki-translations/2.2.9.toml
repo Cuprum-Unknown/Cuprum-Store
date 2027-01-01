@@ -1,0 +1,38 @@
+schema_version = 3
+
+[package]
+id = "cur:dodo23333/cu-chinese-wiki-translations"
+version = "2.2.9"
+revision = 1
+kind = "localization"
+name = "未知伤亡维基中文翻译"
+upstream = "https://github.com/dodo23333/cu-chinese-wiki-translations"
+license = "MIT"
+summary = "基于简体中文官方汉化，由维基中文制作组补充物品、状态与设置等描述文本的《未知伤亡》增强翻译。"
+description = """
+在简体中文汉化的基础上，为《未知伤亡》增加大量说明性文本：物品与状态描述、配方用途、地层提示、难度与设置项说明等。
+
+- **民间增强翻译**：本文件并非 ORO 或 Orsoniks 官方作品，基础翻译来自简体中文汉化组，仅在其上补充描述文本。
+- **适配游戏 v1.1.0**：v2.2.9 丰富了难度与设置描述，并补全假肢修复材料等说明。
+- **本包为「官方基础版」**：不包含早期的软盘汉化变体。
+"""
+tags = ["chinese", "translation", "wiki"]
+
+[[sources]]
+id = "release"
+kind = "file"
+filename = "wiki-translations-official-v2.2.9.json"
+sha256 = "15f1005090d91896fbf933c0f3d0fe1c2d96c5c2101465df1bc24f8117ce3067"
+size_bytes = 670650
+
+[sources.origin]
+type = "https"
+url = "https://github.com/dodo23333/cu-chinese-wiki-translations/releases/download/v2.2.9/wiki-translations-official-v2.2.9.json"
+
+[[install]]
+from = "release"
+target = "lang"
+rename = "wiki_translations_official.json"
+
+[publication]
+published_at = "2026-12-17T11:52:25Z"
