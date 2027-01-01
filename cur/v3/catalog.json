@@ -1,6 +1,18 @@
 {
   "packages": [
     {
+      "id": "cur:cncumc/bark",
+      "kind": "mod",
+      "latest_version": "2.4.3",
+      "name": "Bark",
+      "sha256": "0861e98a5d31ccc3860db246319acd1e8d272ea7f1179ae34aec288fe315d8bd",
+      "summary": "基于 CUCoreLib 的《未知伤亡》模组前置库，提供增强本地化、设置界面与游戏实用工具，并内置 Puerts 脚本运行时。",
+      "tags": [
+        "library",
+        "utility"
+      ]
+    },
+    {
       "id": "cur:cuprum/cuprumbridge",
       "kind": "mod",
       "latest_version": "0.1.3",
@@ -10,6 +22,19 @@
       "tags": [
         "multiplayer",
         "official"
+      ]
+    },
+    {
+      "id": "cur:dodo23333/cu-chinese-wiki-translations",
+      "kind": "localization",
+      "latest_version": "2.2.9",
+      "name": "未知伤亡维基中文翻译",
+      "sha256": "9e4d5479714b3e143f468bbebbcd645d6546803646f81e56ab119fc0561053c5",
+      "summary": "基于简体中文官方汉化，由维基中文制作组补充物品、状态与设置等描述文本的《未知伤亡》增强翻译。",
+      "tags": [
+        "chinese",
+        "translation",
+        "wiki"
       ]
     },
     {
@@ -26,6 +51,6 @@
       ]
     }
   ],
-  "revision": "974c3ecff78a8c0462efd79a013c58e387c0cde8",
+  "revision": "989f940ed8c109bedf63a48b8cc02288fd5b059f",
   "schema_version": 3
 }
