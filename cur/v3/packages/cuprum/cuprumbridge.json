@@ -20,6 +20,69 @@
         "license": "AGPL-3.0-or-later",
         "name": "CuprumBridge",
         "revision": 1,
+        "summary": "In-game bridge companion plugin for Cuprum (multiplayer integration and live BepInEx log streaming).",
+        "tags": [
+          "multiplayer",
+          "official"
+        ],
+        "upstream": "https://github.com/Cuprum-Unknown/CuprumBridge",
+        "version": "0.1.4"
+      },
+      "publication": {
+        "published_at": "2027-01-02T09:17:00Z"
+      },
+      "relations": {
+        "conflicts": [],
+        "depends": [
+          "cuprum>=0.1.0",
+          "cuprum-bridge-protocol>=1.0.0,<2.0.0"
+        ],
+        "optdepends": [
+          {
+            "reason": "Required for in-game multiplayer state and room control commands.",
+            "requirement": "thunderstore:Jimmyking-CUCoreLib"
+          },
+          {
+            "reason": "Optional multiplayer mod controlled via CUCoreLib.",
+            "requirement": "thunderstore:CasualtiesTogether-CasualtiesTogether"
+          }
+        ],
+        "provides": [],
+        "replaces": []
+      },
+      "schema_version": 3,
+      "sources": [
+        {
+          "format": "zip",
+          "id": "release",
+          "kind": "archive",
+          "origin": {
+            "type": "https",
+            "url": "https://github.com/Cuprum-Unknown/CuprumBridge/releases/download/v0.1.4/CuprumBridge.zip"
+          },
+          "sha256": "ce8a5f62c5fbf421afe5d1a29223015bc518eb8e5203c20eb95d40b2ee2608d8"
+        }
+      ]
+    },
+    {
+      "install": [
+        {
+          "directory": "CuprumBridge",
+          "from": "release",
+          "include": [
+            "CuprumBridge.Plugin.dll",
+            "CuprumBridge.Core.dll"
+          ],
+          "strip_prefix": "CuprumBridge",
+          "target": "plugins"
+        }
+      ],
+      "package": {
+        "id": "cur:cuprum/cuprumbridge",
+        "kind": "mod",
+        "license": "AGPL-3.0-or-later",
+        "name": "CuprumBridge",
+        "revision": 1,
         "summary": "In-game multiplayer bridge companion plugin for Cuprum.",
         "tags": [
           "multiplayer",
