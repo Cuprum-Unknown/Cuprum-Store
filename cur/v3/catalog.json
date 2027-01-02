@@ -15,10 +15,10 @@
     {
       "id": "cur:cuprum/cuprumbridge",
       "kind": "mod",
-      "latest_version": "0.1.3",
+      "latest_version": "0.1.4",
       "name": "CuprumBridge",
-      "sha256": "1fbc2c9453599c995d504a5cb40afd212cf0cc66aa8fc3a0183b617a20d9554c",
-      "summary": "In-game multiplayer bridge companion plugin for Cuprum.",
+      "sha256": "ad80041820ed3aa41244ae71c33c125aba7b071af77814853110e9b8e11743d5",
+      "summary": "In-game bridge companion plugin for Cuprum (multiplayer integration and live BepInEx log streaming).",
       "tags": [
         "multiplayer",
         "official"
@@ -51,6 +51,6 @@
       ]
     }
   ],
-  "revision": "53013de4d207e73a85b6532ed5b83a7d6a358668",
+  "revision": "a64e1589f0e7d70ea5dcdc89da2ced19e471aeb2",
   "schema_version": 3
 }
