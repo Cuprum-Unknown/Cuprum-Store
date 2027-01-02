@@ -1,0 +1,46 @@
+schema_version = 3
+
+[package]
+id = "cur:cuprum/cuprumbridge"
+version = "0.1.4"
+revision = 1
+kind = "mod"
+name = "CuprumBridge"
+upstream = "https://github.com/Cuprum-Unknown/CuprumBridge"
+license = "AGPL-3.0-or-later"
+summary = "In-game bridge companion plugin for Cuprum (multiplayer integration and live BepInEx log streaming)."
+tags = ["multiplayer", "official"]
+
+[relations]
+depends = [
+  "cuprum>=0.1.0",
+  "cuprum-bridge-protocol>=1.0.0,<2.0.0",
+]
+
+[[relations.optdepends]]
+requirement = "thunderstore:Jimmyking-CUCoreLib"
+reason = "Required for in-game multiplayer state and room control commands."
+
+[[relations.optdepends]]
+requirement = "thunderstore:CasualtiesTogether-CasualtiesTogether"
+reason = "Optional multiplayer mod controlled via CUCoreLib."
+
+[[sources]]
+id = "release"
+kind = "archive"
+format = "zip"
+sha256 = "ce8a5f62c5fbf421afe5d1a29223015bc518eb8e5203c20eb95d40b2ee2608d8"
+
+[sources.origin]
+type = "https"
+url = "https://github.com/Cuprum-Unknown/CuprumBridge/releases/download/v0.1.4/CuprumBridge.zip"
+
+[[install]]
+from = "release"
+strip_prefix = "CuprumBridge"
+include = ["CuprumBridge.Plugin.dll", "CuprumBridge.Core.dll"]
+target = "plugins"
+directory = "CuprumBridge"
+
+[publication]
+published_at = "2027-01-02T09:17:00Z"
